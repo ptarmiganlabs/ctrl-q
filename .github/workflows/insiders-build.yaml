@@ -54,7 +54,7 @@ jobs:
           # groups do not admit public repositories. Signed ad hoc, which is what lets an arm64 Mac
           # run it at all; not with the Developer ID, and not notarized, because insiders builds are
           # for testing (plabs-house-rules, rules/ci/public-repositories.md). Releases are signed
-          # and notarized by scripts/release-macos.sh.
+          # and notarized in ci.yaml.
           - os: macos-15
             build: |
               # Inject git SHA and date into package.json
