@@ -1,6 +1,7 @@
 import { Command, Option } from 'commander';
 import { logger, appVersion, setLoggingLevel, setCliOptions } from './globals.js';
 import { logStartupInfo } from './lib/util/log.js';
+import { applyLegacyAuthEnvFallbacks } from './lib/cli/auth-env.js';
 
 // Import command setup functions
 // QSEoW
@@ -159,6 +160,9 @@ program.configureHelp({
     // Add all command definitions
     program.addCommand(createQseowCommands());
     program.addCommand(createQsCloudCommands());
+
+    // Support legacy CTRLQ_AUTH_* env vars when canonical CTRLQ_* vars are unset
+    applyLegacyAuthEnvFallbacks();
 
     // Parse command definitions
     await program.parseAsync(process.argv);
